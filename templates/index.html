@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gender Prediction Demo</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        main {
+            width: min(100%, 440px);
+            background: #ffffff;
+            border: 1px solid #d9e1ec;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 12px 28px rgba(23, 32, 51, 0.08);
+        }
+
+        h1 {
+            margin: 0 0 20px;
+            font-size: 26px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #b8c4d4;
+            border-radius: 6px;
+            font-size: 16px;
+            padding: 12px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 14px;
+            border: 0;
+            border-radius: 6px;
+            background: #1768ac;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #12578f;
+        }
+
+        .result,
+        .error {
+            margin-top: 20px;
+            border-radius: 6px;
+            padding: 14px;
+        }
+
+        .result {
+            background: #eaf6ef;
+            border: 1px solid #b9e2c7;
+        }
+
+        .error {
+            background: #fff0f0;
+            border: 1px solid #f1b8b8;
+        }
+
+        p {
+            margin: 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Gender Prediction Demo</h1>
+
+        <form method="post">
+            <label for="name">Enter name</label>
+            <input id="name" name="name" type="text" value="{{ name }}" placeholder="Example: Priya" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <p><strong>Prediction:</strong> {{ prediction }}</p>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>
